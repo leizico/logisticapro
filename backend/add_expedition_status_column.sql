@@ -1,0 +1,1 @@
+ALTER TABLE tarefas ADD COLUMN status_expedicao VARCHAR(20) DEFAULT 'PENDING';

@@ -1,0 +1,1 @@
+ALTER TABLE tarefas ADD COLUMN chave_nfe VARCHAR(100) UNIQUE;

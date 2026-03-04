@@ -1,0 +1,395 @@
+/* ========================================
+   TEMA SAFRASUL - Paleta de Cores da Logo
+   ======================================== */
+
+:root {
+  /* ===== CORES PRINCIPAIS DA LOGO ===== */
+  
+  /* Azul Marinho (Cor Primária) */
+  --safrasul-navy-900: #0f1a2f;      /* Muito escuro */
+  --safrasul-navy-800: #1a2a4a;      /* Logo principal */
+  --safrasul-navy-700: #2a3a5a;      /* Médio */
+  --safrasul-navy-600: #3a4a6a;      /* Claro */
+  --safrasul-navy-500: #4a5a7a;      /* Mais claro */
+  
+  /* Dourado (Cor de Destaque) */
+  --safrasul-gold-900: #8f6a3a;      /* Escuro */
+  --safrasul-gold-800: #a87d47;      /* Médio escuro */
+  --safrasul-gold-700: #b88f56;      /* Médio */
+  --safrasul-gold-600: #c9a061;      /* Logo principal */
+  --safrasul-gold-500: #d4a86c;      /* Principal */
+  --safrasul-gold-400: #dfb87e;      /* Claro */
+  --safrasul-gold-300: #e5c88f;      /* Mais claro */
+  --safrasul-gold-200: #ead8a0;      /* Muito claro */
+  --safrasul-gold-100: #f0e8b1;      /* Clarinho */
+  --safrasul-gold-50: #f5f3c2;       /* Ultra claro */
+  
+  /* Neutros */
+  --safrasul-white: #ffffff;
+  --safrasul-gray-50: #f9fafb;
+  --safrasul-gray-100: #f3f4f6;
+  --safrasul-gray-200: #e5e7eb;
+  --safrasul-gray-300: #d1d5db;
+  --safrasul-gray-400: #9ca3af;
+  --safrasul-gray-500: #6b7280;
+  --safrasul-gray-600: #4b5563;
+  --safrasul-gray-700: #374151;
+  --safrasul-gray-800: #1f2937;
+  --safrasul-gray-900: #111827;
+  
+  /* ===== CORES DE ESTADO ===== */
+  --safrasul-success: #10b981;
+  --safrasul-success-light: #34d399;
+  --safrasul-success-dark: #059669;
+  
+  --safrasul-warning: #f59e0b;
+  --safrasul-warning-light: #fbbf24;
+  --safrasul-warning-dark: #d97706;
+  
+  --safrasul-error: #ef4444;
+  --safrasul-error-light: #f87171;
+  --safrasul-error-dark: #dc2626;
+  
+  --safrasul-info: #3b82f6;
+  --safrasul-info-light: #60a5fa;
+  --safrasul-info-dark: #2563eb;
+  
+  /* ===== APLICAÇÕES SEMÂNTICAS ===== */
+  
+  /* Primárias */
+  --color-primary: var(--safrasul-navy-800);
+  --color-primary-hover: var(--safrasul-navy-700);
+  --color-primary-active: var(--safrasul-navy-900);
+  --color-primary-light: var(--safrasul-navy-600);
+  
+  /* Acentos */
+  --color-accent: var(--safrasul-gold-500);
+  --color-accent-hover: var(--safrasul-gold-600);
+  --color-accent-active: var(--safrasul-gold-700);
+  --color-accent-light: var(--safrasul-gold-300);
+  
+  /* Backgrounds */
+  --color-bg-primary: var(--safrasul-white);
+  --color-bg-secondary: var(--safrasul-gray-50);
+  --color-bg-tertiary: var(--safrasul-gray-100);
+  
+  /* Superfícies */
+  --color-surface: var(--safrasul-white);
+  --color-surface-hover: var(--safrasul-gray-50);
+  --color-surface-active: var(--safrasul-gray-100);
+  
+  /* Bordas */
+  --color-border: var(--safrasul-gray-200);
+  --color-border-light: var(--safrasul-gray-100);
+  --color-border-dark: var(--safrasul-gray-300);
+  
+  /* Textos */
+  --color-text-primary: var(--safrasul-navy-900);
+  --color-text-secondary: var(--safrasul-gray-600);
+  --color-text-tertiary: var(--safrasul-gray-400);
+  --color-text-inverse: var(--safrasul-white);
+  
+  /* Sombras */
+  --shadow-sm: 0 1px 2px 0 rgba(26, 42, 74, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(26, 42, 74, 0.1), 0 2px 4px -1px rgba(26, 42, 74, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(26, 42, 74, 0.1), 0 4px 6px -2px rgba(26, 42, 74, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(26, 42, 74, 0.1), 0 10px 10px -5px rgba(26, 42, 74, 0.04);
+  
+  /* Gradientes */
+  --gradient-primary: linear-gradient(135deg, var(--safrasul-navy-800) 0%, var(--safrasul-navy-600) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--safrasul-gold-600) 0%, var(--safrasul-gold-400) 100%);
+  --gradient-hero: linear-gradient(135deg, var(--safrasul-navy-900) 0%, var(--safrasul-navy-700) 50%, var(--safrasul-gold-700) 100%);
+}
+
+/* ===== CLASSES UTILITÁRIAS ===== */
+
+/* Backgrounds */
+.bg-primary { background-color: var(--color-primary); }
+.bg-accent { background-color: var(--color-accent); }
+.bg-navy { background-color: var(--safrasul-navy-800); }
+.bg-gold { background-color: var(--safrasul-gold-500); }
+
+/* Textos */
+.text-primary { color: var(--color-primary); }
+.text-accent { color: var(--color-accent); }
+.text-navy { color: var(--safrasul-navy-800); }
+.text-gold { color: var(--safrasul-gold-500); }
+
+/* Bordas */
+.border-primary { border-color: var(--color-primary); }
+.border-accent { border-color: var(--color-accent); }
+.border-navy { border-color: var(--safrasul-navy-800); }
+.border-gold { border-color: var(--safrasul-gold-500); }
+
+/* Hover States */
+.hover-navy:hover { background-color: var(--safrasul-navy-800); }
+.hover-gold:hover { background-color: var(--safrasul-gold-500); }
+.hover-accent:hover { background-color: var(--color-accent-hover); }
+
+/* ===== COMPONENTES ESTILIZADOS ===== */
+
+/* Botões */
+.btn-primary {
+  background-color: var(--safrasul-navy-800);
+  color: var(--safrasul-white);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--safrasul-navy-700);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+  background-color: var(--safrasul-navy-900);
+  transform: translateY(0);
+}
+
+.btn-accent {
+  background-color: var(--safrasul-gold-500);
+  color: var(--safrasul-navy-900);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-accent:hover {
+  background-color: var(--safrasul-gold-600);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline-navy {
+  background-color: transparent;
+  color: var(--safrasul-navy-800);
+  border: 2px solid var(--safrasul-navy-800);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-outline-navy:hover {
+  background-color: var(--safrasul-navy-800);
+  color: var(--safrasul-white);
+}
+
+.btn-outline-gold {
+  background-color: transparent;
+  color: var(--safrasul-gold-600);
+  border: 2px solid var(--safrasul-gold-600);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-outline-gold:hover {
+  background-color: var(--safrasul-gold-500);
+  color: var(--safrasul-navy-900);
+}
+
+/* Cards */
+.card-safrasul {
+  background: var(--color-surface);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+  transition: all 0.3s ease;
+}
+
+.card-safrasul:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.card-navy {
+  background: var(--gradient-primary);
+  color: var(--safrasul-white);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.card-gold {
+  background: var(--gradient-accent);
+  color: var(--safrasul-navy-900);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Headers */
+.header-safrasul {
+  background: var(--gradient-primary);
+  color: var(--safrasul-white);
+  padding: 1rem 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+/* Badges */
+.badge-navy {
+  background-color: var(--safrasul-navy-800);
+  color: var(--safrasul-white);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.badge-gold {
+  background-color: var(--safrasul-gold-500);
+  color: var(--safrasul-navy-900);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Inputs */
+.input-safrasul {
+  border: 2px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: var(--color-surface);
+}
+
+.input-safrasul:focus {
+  outline: none;
+  border-color: var(--safrasul-gold-500);
+  box-shadow: 0 0 0 3px rgba(212, 168, 108, 0.2);
+}
+
+/* Links */
+.link-navy {
+  color: var(--safrasul-navy-800);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.link-navy:hover {
+  color: var(--safrasul-navy-600);
+  text-decoration: underline;
+}
+
+.link-gold {
+  color: var(--safrasul-gold-600);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.link-gold:hover {
+  color: var(--safrasul-gold-700);
+  text-decoration: underline;
+}
+
+/* Dividers */
+.divider-safrasul {
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--safrasul-gold-500) 50%, 
+    transparent 100%
+  );
+  margin: 2rem 0;
+}
+
+/* Status Indicators */
+.status-success {
+  background-color: var(--safrasul-success);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.status-warning {
+  background-color: var(--safrasul-warning);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.status-error {
+  background-color: var(--safrasul-error);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+/* Gradientes de Overlay */
+.overlay-navy {
+  background: linear-gradient(
+    180deg,
+    rgba(26, 42, 74, 0) 0%,
+    rgba(26, 42, 74, 0.8) 100%
+  );
+}
+
+.overlay-gold {
+  background: linear-gradient(
+    180deg,
+    rgba(212, 168, 108, 0) 0%,
+    rgba(212, 168, 108, 0.8) 100%
+  );
+}
+
+/* Animações */
+@keyframes shimmer-gold {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.shimmer-gold {
+  animation: shimmer-gold 2s infinite;
+  background: linear-gradient(
+    90deg,
+    var(--safrasul-gold-500) 0%,
+    var(--safrasul-gold-300) 50%,
+    var(--safrasul-gold-500) 100%
+  );
+  background-size: 1000px 100%;
+}
+
+/* Responsivo - Mobile First */
+@media (max-width: 768px) {
+  .card-safrasul {
+    padding: 1rem;
+  }
+  
+  .btn-primary,
+  .btn-accent {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Dark Mode Support (Opcional) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-primary: var(--safrasul-gray-900);
+    --color-bg-secondary: var(--safrasul-gray-800);
+    --color-surface: var(--safrasul-gray-800);
+    --color-text-primary: var(--safrasul-gray-50);
+    --color-text-secondary: var(--safrasul-gray-300);
+    --color-border: var(--safrasul-gray-700);
+  }
+}

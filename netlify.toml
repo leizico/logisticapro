@@ -1,0 +1,233 @@
+# ╔═══════════════════════════════════════════════════════════════════╗
+# ║                                                                   ║
+# ║     NETLIFY CONFIGURATION - SAFRASUL LOGÍSTICA PRO                ║
+# ║     Configuração de Deploy e Otimizações                          ║
+# ║                                                                   ║
+# ╚═══════════════════════════════════════════════════════════════════╝
+
+# ==================================================================
+# BUILD SETTINGS
+# ==================================================================
+
+[build]
+  # Diretório onde os arquivos de produção serão gerados
+  publish = "dist"
+  
+  # Comando de build
+  command = "npm run build"
+  
+  # Diretório base (raiz do projeto)
+  base = "/"
+
+# ==================================================================
+# BUILD ENVIRONMENT
+# ==================================================================
+
+[build.environment]
+  # Versão do Node.js
+  NODE_VERSION = "18"
+  
+  # Habilitar cache de node_modules para builds mais rápidos
+  NPM_FLAGS = "--prefer-offline --no-audit"
+
+# ==================================================================
+# REDIRECTS & REWRITES
+# ==================================================================
+
+# SPA - Single Page Application
+# Redireciona todas as rotas para index.html (React Router)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false
+  
+  # Não redirecionar arquivos estáticos
+  conditions = {extensions = []}
+
+# API Proxy (se necessário)
+# Redirecionar chamadas /api/* para seu backend
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://seu-backend.herokuapp.com/api/:splat"
+#   status = 200
+#   force = true
+#   headers = {X-From = "Netlify"}
+
+# Redirect HTTP para HTTPS
+[[redirects]]
+  from = "http://safrasul-logistica.netlify.app/*"
+  to = "https://safrasul-logistica.netlify.app/:splat"
+  status = 301
+  force = true
+
+# ==================================================================
+# HEADERS
+# ==================================================================
+
+# Headers de Segurança
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Security Headers
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    
+    # Content Security Policy (ajustar conforme necessário)
+    Content-Security-Policy = """
+      default-src 'self';
+      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://aistudiocdn.com https://unpkg.com;
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com;
+      font-src 'self' https://fonts.gstatic.com;
+      img-src 'self' data: https: blob:;
+      connect-src 'self' https: http://localhost:* http://127.0.0.1:*;
+      frame-src 'self';
+    """
+    
+    # Permissions Policy
+    Permissions-Policy = "geolocation=(self), microphone=(), camera=()"
+
+# Cache para assets estáticos (JS, CSS, imagens)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache para fontes
+[[headers]]
+  for = "/*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache para imagens
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Não cachear index.html (sempre servir versão mais recente)
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ==================================================================
+# PLUGINS
+# ==================================================================
+
+# Plugin para otimização de imagens
+# [[plugins]]
+#   package = "@netlify/plugin-nextjs"
+
+# Plugin para sitemap
+# [[plugins]]
+#   package = "@netlify/plugin-sitemap"
+
+# ==================================================================
+# CONTEXT-SPECIFIC SETTINGS
+# ==================================================================
+
+# Configurações para deploy de produção
+[context.production]
+  command = "npm run build"
+  [context.production.environment]
+    NODE_ENV = "production"
+
+# Configurações para deploy de preview/staging
+[context.deploy-preview]
+  command = "npm run build"
+  [context.deploy-preview.environment]
+    NODE_ENV = "development"
+
+# Configurações para branch-deploy
+[context.branch-deploy]
+  command = "npm run build"
+
+# ==================================================================
+# DEV SETTINGS (Netlify Dev)
+# ==================================================================
+
+[dev]
+  # Comando para iniciar servidor de desenvolvimento local
+  command = "npm run dev"
+  
+  # Porta do servidor local
+  port = 5173
+  
+  # Publicar na rede local
+  publish = "dist"
+  
+  # Auto-abrir navegador
+  autoLaunch = true
+
+# ==================================================================
+# EDGE FUNCTIONS (Opcional)
+# ==================================================================
+
+# Se você usar Edge Functions no futuro
+# [[edge_functions]]
+#   function = "hello"
+#   path = "/api/hello"
+
+# ==================================================================
+# SPLIT TESTING (A/B Testing - Opcional)
+# ==================================================================
+
+# Exemplo de A/B testing
+# [[redirects]]
+#   from = "/test"
+#   to = "/test-a"
+#   status = 200
+#   conditions = {Cookie = ["netlify-experiment=test-a"]}
+
+# ==================================================================
+# FORMS (Netlify Forms - Opcional)
+# ==================================================================
+
+# Se você usar Netlify Forms
+# [forms]
+#   # Anti-spam
+#   honeypot = "bot-field"
+
+# ==================================================================
+# FUNCTIONS (Netlify Functions - Opcional)
+# ==================================================================
+
+# Se você criar Netlify Functions no futuro
+# [functions]
+#   directory = "netlify/functions"
+#   node_bundler = "esbuild"
+
+# ==================================================================
+# PROCESSING
+# ==================================================================
+
+# Otimizações automáticas
+[build.processing]
+  skip_processing = false
+
+[build.processing.css]
+  bundle = true
+  minify = true
+
+[build.processing.js]
+  bundle = true
+  minify = true
+
+[build.processing.html]
+  pretty_urls = true
+
+[build.processing.images]
+  compress = true

@@ -1,0 +1,3 @@
+ALTER TABLE tarefas ADD COLUMN IF NOT EXISTS valor_total DECIMAL(15, 2);
+ALTER TABLE itens_tarefa ADD COLUMN IF NOT EXISTS preco_unitario DECIMAL(15, 2);
+ALTER TABLE itens_tarefa ADD COLUMN IF NOT EXISTS valor_total DECIMAL(15, 2);
