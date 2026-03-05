@@ -1,8 +1,0 @@
-{
-  "name": "Logística Pro ",
-  "description": "Sistema robusto de gestão de coletas e entregas com suporte offline e inteligência artificial.",
-  "requestFramePermissions": [
-    "camera",
-    "geolocation"
-  ]
-}
